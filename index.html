@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RYAN-TELAS</title>
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('kr-theme') || 'dark' } catch (e) { }</script>
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%235865f2'/%3E%3Cpath d='M9 8v16M9 16l8-8M9 16l8 8M21 8v16' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --d0: #1e1f22;
+            --d1: #2b2d31;
+            --d2: #313338;
+            --hov: #35373c;
+            --act: #404249;
+            --text: #dbdee1;
+            --muted: #949ba4;
+            --head: #f2f3f5;
+            --blurple: #5865f2;
+            --green: #23a559;
+            --red: #f23f42;
+            --usr: #232428;
+            color-scheme: dark
+        }
+
+        :root[data-theme=light] {
+            --d0: #e3e5e8;
+            --d1: #f2f3f5;
+            --d2: #ffffff;
+            --hov: #e3e5e8;
+            --act: #d4d7dc;
+            --text: #2e3338;
+            --muted: #5c6068;
+            --head: #060607;
+            --usr: #ebedef;
+            color-scheme: light
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            font-family: 'Noto Sans', 'Segoe UI', system-ui, sans-serif;
+            background: var(--d2);
+            color: var(--text);
+            overflow: hidden;
+            font-size: 15px
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+            color: inherit
+        }
+
+        button {
+            cursor: pointer;
+            border: 0;
+            background: none
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--blurple);
+            outline-offset: 2px
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        svg.i {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex: none
+        }
+
+        #app {
+            display: flex;
+            height: 100%
+        }
+
+        /* rail */
+        #rail {
+            width: 72px;
+            background: var(--d0);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 0;
+            flex: none
+        }
+
+        .srv {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--d2);
+            color: var(--head);
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            transition: border-radius .15s, background .15s, color .15s
+        }
+
+        .srv:hover,
+        .srv.active {
+            border-radius: 16px
+        }
+
+        .srv.active {
+            background: var(--blurple);
+            color: #fff
+        }
+
+        .srv::before {
+            content: "";
+            position: absolute;
+            left: -12px;
+            top: 50%;
+            width: 8px;
+            height: 0;
+            background: var(--head);
+            border-radius: 0 4px 4px 0;
+            transform: translateY(-50%);
+            transition: height .15s
+        }
+
+        .srv.active::before {
+            height: 40px
+        }
+
+        .srv.g {
+            color: var(--green)
+        }
+
+        .srv.g:hover {
+            background: var(--green);
+            color: #fff
+        }
+
+        .sep {
+            width: 32px;
+            height: 2px;
+            background: var(--d2);
+            border-radius: 1px
+        }
+
+        /* sidebar */
+        #side {
+            width: 240px;
+            background: var(--d1);
+            display: flex;
+            flex-direction: column;
+            flex: none;
+            min-height: 0
+        }
+
+        .shead {
+            height: 48px;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--d0);
+            font-weight: 700;
+            color: var(--head);
+            flex: none
+        }
+
+        .shead small {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #5d6068
+        }
+
+        .dot.on {
+            background: var(--green)
+        }
+
+        .chs {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px
+        }
+
+        .cat {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding: 16px 8px 4px
+        }
+
+        .ch {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border-radius: 4px;
+            color: var(--muted);
+            font-weight: 500;
+            text-align: left
+        }
+
+        .ch:hover {
+            background: var(--hov);
+            color: var(--text)
+        }
+
+        .ch.active {
+            background: var(--act);
+            color: var(--head)
+        }
+
+        ul {
+            list-style: none;
+            padding: 0
+        }
+
+        #voiceList {
+            padding: 2px 0 0 24px
+        }
+
+        #voiceList li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        #voiceList li:hover {
+            background: var(--hov);
+            color: var(--text)
+        }
+
+        #voiceList .av {
+            width: 24px;
+            height: 24px;
+            font-size: 11px
+        }
+
+        .nm {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap
+        }
+
+        .live {
+            background: var(--red);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 4px
+        }
+
+        .av {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 14px;
+            flex: none
+        }
+
+        .user {
+            height: 52px;
+            background: var(--usr);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 8px;
+            flex: none
+        }
+
+        .uinfo {
+            flex: 1;
+            min-width: 0;
+            line-height: 1.2
+        }
+
+        .uinfo b {
+            display: block;
+            color: var(--head);
+            font-size: 14px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap
+        }
+
+        .uinfo small {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .ib {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            display: grid;
+            place-items: center;
+            color: var(--muted)
+        }
+
+        .ib:hover {
+            background: var(--hov);
+            color: var(--text)
+        }
+
+        .ib.off {
+            color: var(--red)
+        }
+
+        .ib.active {
+            background: var(--act);
+            color: var(--head)
+        }
+
+        .sl {
+            display: none
+        }
+
+        .off .sl {
+            display: block
+        }
+
+        /* center */
+        #center {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background: var(--d2)
+        }
+
+        .topbar {
+            height: 48px;
+            border-bottom: 1px solid var(--d0);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 16px;
+            color: var(--head);
+            font-weight: 700;
+            flex: none
+        }
+
+        .topbar .sp {
+            flex: 1
+        }
+
+        .topbar .t {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .topbar .t svg {
+            color: var(--muted)
+        }
+
+        #voiceView {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column
+        }
+
+        #voiceView {
+            padding: 16px;
+            gap: 12px
+        }
+
+        #spot {
+            flex: 1;
+            min-height: 0;
+            display: flex
+        }
+
+        #strip {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto
+        }
+
+        #strip:empty {
+            display: none
+        }
+
+        #spot.grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 12px;
+            align-content: start;
+            overflow: auto
+        }
+
+        .tile {
+            position: relative;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer
+        }
+
+        #spot .tile {
+            flex: 1;
+            cursor: default
+        }
+
+        #spot.grid .tile {
+            flex: none;
+            aspect-ratio: 16/9
+        }
+
+        #strip .tile {
+            flex: none;
+            width: 200px;
+            aspect-ratio: 16/9;
+            border: 2px solid transparent
+        }
+
+        #strip .tile:hover {
+            border-color: var(--blurple)
+        }
+
+        .tile video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block
+        }
+
+        .cap {
+            position: absolute;
+            left: 10px;
+            bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 0, 0, .7);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff
+        }
+
+        .cap i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--red)
+        }
+
+        #strip .cap {
+            font-size: 11px;
+            padding: 2px 7px;
+            left: 6px;
+            bottom: 6px
+        }
+
+        .fs,
+        .mu,
+        .pip {
+            position: absolute;
+            top: 10px;
+            height: 32px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, .7);
+            display: none;
+            place-items: center;
+            color: #fff
+        }
+
+        .fs {
+            right: 10px;
+            width: 32px
+        }
+
+        .pip {
+            right: 10px;
+            top: 48px;
+            width: 32px
+        }
+
+        .mu {
+            right: 50px;
+            padding: 0 10px;
+            font-size: 12px;
+            font-weight: 600
+        }
+
+        .mu.off {
+            color: #ff7a7c
+        }
+
+        .vol {
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            bottom: 42px;
+            z-index: 2;
+            display: none;
+            accent-color: var(--blurple);
+            cursor: pointer;
+            height: 18px;
+            padding: 0;
+            margin: 0
+        }
+
+        .tile:hover .vol {
+            display: block
+        }
+
+        @media(pointer:coarse) {
+            .vol {
+                display: block
+            }
+        }
+
+        #spot .fs {
+            display: grid
+        }
+
+        #spot .pip {
+            display: grid
+        }
+
+        #spot .mu {
+            display: block
+        }
+
+        #empty {
+            margin: auto;
+            max-width: 420px;
+            text-align: center;
+            padding: 24px
+        }
+
+        #empty svg.big {
+            width: 72px;
+            height: 72px;
+            margin-bottom: 12px;
+            color: var(--muted)
+        }
+
+        #empty h1 {
+            color: var(--head);
+            font-size: 22px;
+            margin-bottom: 8px
+        }
+
+        #empty p {
+            color: var(--muted);
+            line-height: 1.5;
+            margin-bottom: 16px;
+            font-size: 14px
+        }
+
+        #empty ol {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            gap: 8px;
+            text-align: left
+        }
+
+        #empty li {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background: var(--d1);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 14px
+        }
+
+        #empty li b {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--blurple);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 12px;
+            flex: none
+        }
+
+        .callbar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex: none;
+            padding-top: 4px
+        }
+
+        .cbtn {
+            height: 48px;
+            border-radius: 24px;
+            padding: 0 22px;
+            background: var(--act);
+            color: var(--head);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: filter .15s
+        }
+
+        .cbtn:hover {
+            filter: brightness(1.15)
+        }
+
+        .cbtn.green {
+            background: var(--green);
+            color: #fff
+        }
+
+        .cbtn.red {
+            background: var(--red);
+            color: #fff
+        }
+
+        .cbtn.round {
+            width: 48px;
+            padding: 0;
+            justify-content: center
+        }
+
+        .cbtn:disabled {
+            opacity: .5;
+            cursor: not-allowed
+        }
+
+        /* members */
+        #members {
+            width: 240px;
+            background: var(--d1);
+            padding: 8px 8px;
+            flex: none;
+            overflow-y: auto
+        }
+
+        #members li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 8px;
+            border-radius: 4px;
+            color: var(--muted);
+            font-weight: 500
+        }
+
+        #members li:hover {
+            background: var(--hov);
+            color: var(--text)
+        }
+
+        /* modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .7);
+            display: grid;
+            place-items: center;
+            z-index: 20
+        }
+
+        .box {
+            background: var(--d2);
+            border-radius: 8px;
+            width: min(440px, 92vw);
+            padding: 24px;
+            display: grid;
+            gap: 14px;
+            position: relative;
+            max-height: 92vh;
+            overflow-y: auto
+        }
+
+        .box h2 {
+            color: var(--head);
+            font-size: 20px
+        }
+
+        .box p.d {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.4
+        }
+
+        .box label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--muted);
+            display: grid;
+            gap: 8px
+        }
+
+        .box input[type=text],
+        .box select {
+            background: var(--d0);
+            border: 0;
+            border-radius: 4px;
+            padding: 10px;
+            text-transform: none;
+            font-weight: 400;
+            font-size: 15px;
+            color: var(--text)
+        }
+
+        .box label.chk {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: none;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text)
+        }
+
+        .box input[type=checkbox] {
+            accent-color: var(--blurple);
+            width: 18px;
+            height: 18px
+        }
+
+        .btn {
+            background: var(--blurple);
+            color: #fff;
+            font-weight: 600;
+            border-radius: 4px;
+            padding: 10px 20px;
+            justify-self: end
+        }
+
+        .btn:hover {
+            background: #4752c4
+        }
+
+        .x {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            color: var(--muted);
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border-radius: 4px
+        }
+
+        .x:hover {
+            color: var(--head)
+        }
+
+        #toast {
+            position: fixed;
+            top: 64px;
+            left: 50%;
+            transform: translate(-50%, -10px);
+            background: #1e1f22;
+            color: #f2f3f5;
+            border-radius: 6px;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s, transform .2s;
+            z-index: 30;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .5)
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0)
+        }
+
+        /* qualidade da conexão */
+        .qb {
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 0, 0, .7);
+            color: #fff;
+            padding: 3px 9px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            pointer-events: none
+        }
+
+        .qb i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green)
+        }
+
+        .qb[data-lvl=mid] i {
+            background: #faa61a
+        }
+
+        .qb[data-lvl=bad] i {
+            background: var(--red)
+        }
+
+        #strip .qb {
+            display: none
+        }
+
+        .nmw {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25
+        }
+
+        .nmw .nm {
+            flex: none
+        }
+
+        .q {
+            font-size: 11px;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .q[data-lvl=mid] {
+            color: #c98a12
+        }
+
+        .q[data-lvl=bad] {
+            color: var(--red)
+        }
+
+        body.nostats .qb,
+        body.nostats .q {
+            display: none !important
+        }
+
+        @media(max-width:1000px) {
+            #members {
+                display: none
+            }
+        }
+
+        @media(max-width:820px) {
+            #rail {
+                width: 56px;
+                padding: 10px 0;
+                gap: 6px
+            }
+
+            .srv {
+                width: 40px;
+                height: 40px;
+                font-size: 14px
+            }
+
+            .srv.active::before {
+                height: 28px;
+                left: -8px
+            }
+
+            #side {
+                width: 176px
+            }
+
+            .shead {
+                padding: 0 10px;
+                font-size: 14px
+            }
+
+            #status {
+                display: none
+            }
+
+            .chs {
+                padding: 6px
+            }
+
+            .user {
+                padding: 0 4px;
+                gap: 4px
+            }
+
+            .user .av {
+                width: 28px;
+                height: 28px;
+                font-size: 12px
+            }
+
+            .ib {
+                width: 26px;
+                height: 26px
+            }
+
+            .ib svg.i {
+                width: 17px;
+                height: 17px
+            }
+
+            .uinfo small {
+                display: none
+            }
+
+            .topbar {
+                padding: 0 10px
+            }
+
+            #voiceView {
+                padding: 10px
+            }
+
+            #spot.grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))
+            }
+
+            #strip .tile {
+                width: 140px
+            }
+
+            .cbtn {
+                padding: 0 14px;
+                font-size: 13px;
+                height: 44px
+            }
+
+            .cbtn.round {
+                width: 44px;
+                padding: 0
+            }
+        }
+
+        @media(max-width:480px) {
+            #side {
+                width: 150px
+            }
+
+            .cbtn.green,
+            .cbtn.red:not(.round) {
+                padding: 0 10px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-screen" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="12" rx="2" />
+                <path d="M8 20h8M12 16v4" />
+            </symbol>
+            <symbol id="i-gear" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                    d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+            </symbol>
+            <symbol id="i-copy" viewBox="0 0 24 24">
+                <rect x="8" y="8" width="12" height="12" rx="2" />
+                <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+            </symbol>
+            <symbol id="i-phone" viewBox="0 0 24 24">
+                <path d="M3 14c4-4 14-4 18 0l-2 3-4-1v-2a9 9 0 0 0-6 0v2l-4 1z" />
+            </symbol>
+            <symbol id="i-grid" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+            </symbol>
+            <symbol id="i-users" viewBox="0 0 24 24">
+                <circle cx="9" cy="8" r="3.5" />
+                <path d="M2 20a7 7 0 0 1 14 0" />
+                <circle cx="17" cy="9" r="2.5" />
+                <path d="M17 14a5 5 0 0 1 5 5" />
+            </symbol>
+            <symbol id="i-link" viewBox="0 0 24 24">
+                <path
+                    d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+            </symbol>
+            <symbol id="i-speaker" viewBox="0 0 24 24">
+                <path d="M4 9v6h4l5 4V5L8 9z" />
+                <path d="M16 9a4 4 0 0 1 0 6" />
+            </symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14" />
+            </symbol>
+            <symbol id="i-x" viewBox="0 0 24 24">
+                <path d="M6 6l12 12M18 6L6 18" />
+            </symbol>
+            <symbol id="i-expand" viewBox="0 0 24 24">
+                <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+            </symbol>
+            <symbol id="i-pip" viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <rect x="12" y="11" width="7" height="5" rx="1" fill="currentColor" />
+            </symbol>
+            <symbol id="i-theme" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" />
+            </symbol>
+        </defs>
+    </svg>
+    <div id="app">
+        <nav id="rail">
+            <button class="srv active" title="RYAN-TELAS">RY</button>
+            <span class="sep"></span>
+            <button class="srv g" id="addBtn" title="Entrar na sala de um amigo"><svg class="i">
+                    <use href="#i-plus" />
+                </svg></button>
+            <button class="srv g" id="linkBtn" title="Copiar convite"><svg class="i">
+                    <use href="#i-link" />
+                </svg></button>
+        </nav>
+        <aside id="side">
+            <div class="shead">RYAN-TELAS <small><span class="dot" id="dot"></span><span
+                        id="status">Iniciando…</span></small></div>
+            <div class="chs">
+                <div class="cat">Canais de voz</div>
+                <button class="ch active" id="chVoice"><svg class="i">
+                        <use href="#i-speaker" />
+                    </svg>Sala de telas</button>
+                <ul id="voiceList"></ul>
+            </div>
+            <div class="user">
+                <div class="av" id="meAv">?</div>
+                <div class="uinfo"><b id="meName">Você</b><small>#<span id="myIdTxt">······</span></small></div>
+                <button class="ib" id="copyBtn" title="Copiar meu código"><svg class="i">
+                        <use href="#i-copy" />
+                    </svg></button>
+                <button class="ib" id="deafBtn" title="Silenciar áudio das telas"><svg class="i">
+                        <use href="#i-speaker" />
+                        <path class="sl" d="M3 3l18 18" />
+                    </svg></button>
+                <button class="ib" id="setBtn" title="Configurações"><svg class="i">
+                        <use href="#i-gear" />
+                    </svg></button>
+            </div>
+        </aside>
+        <section id="center">
+            <div class="topbar">
+                <span class="t"><svg class="i">
+                        <use href="#i-speaker" />
+                    </svg><span>Sala de telas</span></span>
+                <span class="sp"></span>
+                <button class="ib" id="themeBtn" title="Alternar tema claro/escuro"><svg class="i">
+                        <use href="#i-theme" />
+                    </svg></button>
+                <button class="ib" id="viewBtn" title="Alternar grade / destaque"><svg class="i">
+                        <use href="#i-grid" />
+                    </svg></button>
+                <button class="ib active" id="membBtn" title="Mostrar membros"><svg class="i">
+                        <use href="#i-users" />
+                    </svg></button>
+            </div>
+            <div id="voiceView">
+                <div id="spot">
+                    <div id="empty">
+                        <svg class="i big">
+                            <use href="#i-screen" />
+                        </svg>
+                        <h1>Ninguém está transmitindo</h1>
+                        <p>Todos da sala podem compartilhar a tela ao mesmo tempo.</p>
+                        <ol>
+                            <li><b>1</b>Copie o convite (ícone de link) e envie para um amigo</li>
+                            <li><b>2</b>Ou use o + para entrar na sala dele pelo código</li>
+                            <li><b>3</b>Clique em Compartilhar tela</li>
+                        </ol>
+                    </div>
+                </div>
+                <div id="strip"></div>
+                <div class="callbar">
+                    <button class="cbtn green" id="shareBtn" disabled><svg class="i">
+                            <use href="#i-screen" />
+                        </svg>Compartilhar tela</button>
+                    <button class="cbtn red" id="stopBtn" style="display:none"><svg class="i">
+                            <use href="#i-screen" />
+                        </svg>Parar transmissão</button>
+                    <button class="cbtn red round" id="leaveBtn" title="Sair da sala"><svg class="i">
+                            <use href="#i-phone" />
+                        </svg></button>
+                </div>
+            </div>
+        </section>
+        <aside id="members">
+            <div class="cat" style="padding-top:12px">Online — <span id="mcount">1</span></div>
+            <ul id="people"></ul>
+        </aside>
+    </div>
+    <div class="modal" id="joinModal" hidden>
+        <div class="box">
+            <button class="x" data-close><svg class="i">
+                    <use href="#i-x" />
+                </svg></button>
+            <h2>Entrar na sala de um amigo</h2>
+            <p class="d">Digite o código que seu amigo te enviou. Ele precisa estar com a página aberta.</p>
+            <label>Código da sala<input type="text" id="friendId" placeholder="ex: k3x9ab" autocomplete="off"></label>
+            <button class="btn" id="connectBtn">Entrar</button>
+        </div>
+    </div>
+    <div class="modal" id="setModal" hidden>
+        <div class="box">
+            <button class="x" data-close><svg class="i">
+                    <use href="#i-x" />
+                </svg></button>
+            <h2>Configurações</h2>
+            <label>Seu nome<input type="text" id="nick" maxlength="20" placeholder="Como os amigos vão te ver"
+                    autocomplete="off"></label>
+            <label>Tema<select id="theme">
+                    <option value="dark">Escuro</option>
+                    <option value="light">Claro</option>
+                </select></label>
+            <label>Código da sala (link fixo)<input type="text" id="roomName" maxlength="20" placeholder="ex: ryan-x7k2"
+                    autocomplete="off"></label>
+            <p class="d">Letras, números e hífen (3 a 20). Aperte Enter ou saia do campo para salvar; a página reconecta
+                sozinha. Escolha algo difícil de adivinhar.</p>
+            <label>Qualidade da transmissão<select id="qual">
+                    <option value="hd">HD 720p</option>
+                    <option value="fhd">Full HD 1080p</option>
+                    <option value="fps">Fluido 60 fps</option>
+                </select></label>
+            <label class="chk"><input type="checkbox" id="audioChk"> Incluir áudio ao compartilhar</label>
+            <label class="chk"><input type="checkbox" id="soundChk"> Som ao entrar/sair da sala</label>
+            <label class="chk"><input type="checkbox" id="statsChk"> Mostrar qualidade da conexão</label>
+            <button class="btn" data-close>Pronto</button>
+        </div>
+    </div>
+    <div id="toast" role="status"></div>
+    <script>
+        (function () {
+            const urls = ['https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js', 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js'];
+            let i = 0;
+            function next() {
+                if (window.Peer) return main();
+                if (i >= urls.length) {
+                    const m = document.createElement('div'); m.className = 'modal';
+                    m.innerHTML = '<div class="box"><h2>Não foi possível conectar</h2><p class="d">O componente de conexão foi bloqueado. No Opera, clique no ícone de escudo na barra de endereço e desative o bloqueador de anúncios e rastreadores para esta página. Se a VPN do Opera estiver ligada, desligue também. Depois recarregue a página.</p><button class="btn" onclick="location.reload()">Recarregar</button></div>';
+                    document.body.appendChild(m); return;
+                }
+                const sc = document.createElement('script'); sc.src = urls[i++];
+                sc.onload = () => window.Peer ? main() : next(); sc.onerror = next; document.head.appendChild(sc);
+            }
+            next();
+        })();
+        function main() {
+            const $ = id => document.getElementById(id);
+            const QUAL = { hd: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } }, fhd: { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } }, fps: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } } };
+            const COLORS = ['#5865f2', '#3ba55d', '#faa61a', '#eb459e', '#ed4245', '#17a2b8', '#9b59b6'];
+            /* CÓDIGO FIXO: salvo no navegador para o link de convite continuar valendo */
+            let myCode = '';
+            try { myCode = sessionStorage.getItem('kr-tmp') || localStorage.getItem('kr-code') || '' } catch (e) { }
+            if (!myCode) {
+                myCode = Math.random().toString(36).slice(2, 8);
+                try { localStorage.setItem('kr-code', myCode) } catch (e) { }
+            }
+            const myId = 'krtelas-' + myCode;
+            const conns = {}, pending = new Set(), outCalls = {}, names = {}, tiles = {};
+            const inCalls = {}, retry = {}, qstat = {}, last = {};
+            let localStream = null, focusId = null, myName = '', viewMode = 'focus', deaf = false, opened = false, wasDown = false, wl = null;
+            try { myName = localStorage.getItem('kr-nick') || ''; $('qual').value = localStorage.getItem('kr-qual') || 'hd'; $('audioChk').checked = localStorage.getItem('kr-audio') === '1'; deaf = localStorage.getItem('kr-deaf') === '1'; if (deaf) $('deafBtn').classList.add('off') } catch (e) { }
+            $('qual').addEventListener('change', e => { try { localStorage.setItem('kr-qual', e.target.value) } catch (_) { } });
+            $('audioChk').addEventListener('change', e => { try { localStorage.setItem('kr-audio', e.target.checked ? '1' : '0') } catch (_) { } });
+            $('nick').value = myName;
+            let soundOn = true, statsOn = true;
+            try { soundOn = localStorage.getItem('kr-sound') !== '0'; statsOn = localStorage.getItem('kr-stats') !== '0' } catch (e) { }
+            let actx = null, lastBeep = 0;
+            const unlockAudio = () => { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume() } catch (_) { } };
+            addEventListener('pointerdown', unlockAudio); addEventListener('keydown', unlockAudio);
+            function beep(kind) {
+                if (!soundOn) return;
+                const n = Date.now(); if (n - lastBeep < 350) return; lastBeep = n;
+                try {
+                    unlockAudio(); if (!actx) return;
+                    (kind === 'in' ? [660, 880] : [880, 520]).forEach((f, i) => {
+                        const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.13;
+                        o.type = 'sine'; o.frequency.value = f;
+                        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+                        o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.14);
+                    });
+                } catch (_) { }
+            }
+            $('soundChk').checked = soundOn; $('statsChk').checked = statsOn; document.body.classList.toggle('nostats', !statsOn);
+            $('soundChk').addEventListener('change', e => { soundOn = e.target.checked; try { localStorage.setItem('kr-sound', soundOn ? '1' : '0') } catch (_) { } if (soundOn) beep('in') });
+            $('statsChk').addEventListener('change', e => { statsOn = e.target.checked; document.body.classList.toggle('nostats', !statsOn); try { localStorage.setItem('kr-stats', statsOn ? '1' : '0') } catch (_) { } });
+            const CAN_SCREEN = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
+            if (!CAN_SCREEN) { $('shareBtn').lastChild.textContent = 'Compartilhar câmera'; $('shareBtn').title = 'Este aparelho não permite compartilhar a tela, mas você pode transmitir a câmera' }
+            const peer = new Peer(myId, { config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:global.stun.twilio.com:3478' }, { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' }, { urls: 'turns:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' }] } });
+            setTimeout(() => { if (!peer.open) { $('status').textContent = 'Sem conexão'; toast('Sem conexão com o servidor. No Opera, desligue a VPN e o bloqueador de rastreadores para esta página.') } }, 10000);
+            peer.on('disconnected', () => { wasDown = true; $('status').textContent = 'Reconectando…'; $('dot').classList.remove('on') });
+            setInterval(() => { if (!peer.destroyed && peer.disconnected) { try { peer.reconnect() } catch (_) { } } }, 4000);
+            const short = id => id.replace(/^krtelas-/, '');
+            const nameOf = id => id === 'me' ? (myName || 'Você') : (names[id] || short(id));
+            const colorOf = id => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length] };
+            function avatar(id, label) { const a = document.createElement('div'); a.className = 'av'; a.style.background = colorOf(id === 'me' ? myId : id); a.textContent = (label || '?').slice(0, 1).toUpperCase(); return a }
+            function toast(t, ms) { const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('show'), ms || 2600) }
+            function status() {
+                const n = Object.keys(conns).length;
+                $('dot').classList.toggle('on', n > 0);
+                $('status').textContent = n ? `${n + 1} na sala` : 'Sozinho';
+                renderPeople();
+            }
+            function renderPeople() {
+                const lists = [$('people'), $('voiceList')];
+                lists.forEach(u => u.innerHTML = '');
+                const all = ['me', ...Object.keys(conns)];
+                all.forEach(id => {
+                    const label = nameOf(id);
+                    lists.forEach(ul => {
+                        const li = document.createElement('li');
+                        const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = label + (id === 'me' ? ' (você)' : '');
+                        let box = nm;
+                        if (ul.id === 'people' && id !== 'me') { const w = document.createElement('div'); w.className = 'nmw'; const q = document.createElement('span'); q.className = 'q'; q.dataset.q = id; const st = qstat[id]; if (st) { q.textContent = st.txt; q.dataset.lvl = st.lvl } w.append(nm, q); box = w }
+                        li.append(avatar(id, label), box);
+                        if (tiles[id]) { const l = document.createElement('span'); l.className = 'live'; l.textContent = 'AO VIVO'; li.append(l) }
+                        ul.appendChild(li);
+                    });
+                });
+                $('mcount').textContent = all.length;
+                $('meName').textContent = nameOf('me');
+                const a = $('meAv'); a.style.background = colorOf(myId); a.textContent = nameOf('me').slice(0, 1).toUpperCase();
+            }
+            function hello(c) { c.send({ type: 'hello', name: myName, list: Object.keys(conns) }) }
+            peer.on('open', () => {
+                if (opened) { if (wasDown) { wasDown = false; toast('Conexão com o servidor restabelecida'); status() } return }
+                opened = true;
+                $('myIdTxt').textContent = myCode; $('shareBtn').disabled = false; status();
+                try { sessionStorage.removeItem('kr-retry'); const m = sessionStorage.getItem('kr-msg'); if (m) { sessionStorage.removeItem('kr-msg'); setTimeout(() => toast(m, 8000), 600) } } catch (_) { }
+                const h = location.hash.slice(1);
+                if (h && h !== myCode) { $('friendId').value = h; connectTo(h) }
+                if (!myName) openModal('setModal');
+            });
+            peer.on('error', e => {
+                /* Código ainda registrado no servidor (recarregou rápido ou outra aba aberta): tenta de novo */
+                if (e.type === 'unavailable-id') {
+                    let n = 0; try { n = +sessionStorage.getItem('kr-retry') || 0 } catch (_) { }
+                    if (n >= 6) {
+                        try { sessionStorage.removeItem('kr-retry'); sessionStorage.setItem('kr-tmp', Math.random().toString(36).slice(2, 8)); sessionStorage.setItem('kr-msg', 'O código "' + myCode + '" está em uso (outra aba ou outra pessoa). Esta aba está usando um código temporário.') } catch (_) { }
+                        location.reload(); return;
+                    }
+                    try { sessionStorage.setItem('kr-retry', String(n + 1)) } catch (_) { }
+                    $('status').textContent = 'Aguardando…';
+                    toast('Seu código ainda está ativo no servidor. Tentando de novo em instantes…');
+                    setTimeout(() => location.reload(), 5000);
+                    return;
+                }
+                if (e.type === 'peer-unavailable') {
+                    const m = (e.message || '').match(/krtelas-[a-z0-9-]+/);
+                    if (m) { const id = m[0]; pending.delete(id); if (retry[id]) return; retry[id] = { t: Date.now() }; toast('Sala não encontrada. Vou continuar tentando por alguns minutos.', 5000); return }
+                }
+                if (wasDown && ['network', 'server-error', 'socket-error', 'socket-closed'].includes(e.type)) return; toast(e.type === 'peer-unavailable' ? 'Sala não encontrada. Peça para o amigo recarregar a página dele e enviar um convite novo.' : ['network', 'server-error', 'socket-error', 'socket-closed', 'webrtc'].includes(e.type) ? 'Falha de conexão. No Opera, desligue a VPN e o bloqueador de rastreadores para esta página.' : 'Erro: ' + e.type)
+            });
+            peer.on('connection', setupConn);
+            peer.on('call', call => {
+                call.answer();
+                inCalls[call.peer] = call;
+                call.on('stream', s => addTile(call.peer, s));
+                call.on('close', () => { if (inCalls[call.peer] === call) delete inCalls[call.peer]; removeTile(call.peer) });
+            });
+            function connectTo(raw) {
+                raw = (raw || '').trim().toLowerCase(); if (!raw) return;
+                const id = raw.startsWith('krtelas-') ? raw : 'krtelas-' + raw;
+                if (id === myId || conns[id] || pending.has(id)) return;
+                pending.add(id); setTimeout(() => { if (!conns[id]) pending.delete(id) }, 15000); setupConn(peer.connect(id, { reliable: true }));
+            }
+            function setupConn(c) {
+                c.on('open', () => {
+                    pending.delete(c.peer); conns[c.peer] = c; delete retry[c.peer]; beep('in'); hello(c);
+                    if (localStream) callPeer(c.peer);
+                    status();
+                });
+                c.on('data', d => {
+                    if (!d || d.type !== 'hello') return;
+                    if (d.name && names[c.peer] !== d.name) { const isNew = !names[c.peer]; names[c.peer] = d.name; status(); if (isNew) toast(d.name + ' entrou na sala'); const t = tiles[c.peer]; if (t) t.cap.textContent = nameOf(c.peer) }
+                    (d.list || []).forEach(id => { if (id !== myId) connectTo(id) });
+                });
+                const gone = () => {
+                    if (conns[c.peer] && conns[c.peer] !== c) return;
+                    if (conns[c.peer]) { toast(nameOf(c.peer) + ' saiu da sala'); beep('out'); retry[c.peer] = { t: Date.now() } }
+                    pending.delete(c.peer); delete conns[c.peer]; delete qstat[c.peer]; delete last['in' + c.peer]; delete last['out' + c.peer];
+                    if (inCalls[c.peer]) { try { inCalls[c.peer].close() } catch (_) { } delete inCalls[c.peer] }
+                    removeTile(c.peer); status()
+                };
+                c.on('close', gone); c.on('error', gone);
+            }
+            function callPeer(id) { if (outCalls[id]) outCalls[id].close(); const c = peer.call(id, localStream); outCalls[id] = c; c.on('close', () => { if (outCalls[id] === c) delete outCalls[id] }) }
+            async function startShare() {
+                const md = navigator.mediaDevices;
+                if (!md || !(md.getDisplayMedia || md.getUserMedia)) { toast('Este aparelho só consegue assistir às transmissões'); return }
+                try { localStream = CAN_SCREEN ? await md.getDisplayMedia({ video: QUAL[$('qual').value], audio: $('audioChk').checked ? { echoCancellation: false, noiseSuppression: false, autoGainControl: false } : false, systemAudio: 'include' }) : await md.getUserMedia({ video: { facingMode: 'environment' }, audio: $('audioChk').checked }) }
+                catch (e) { toast('Compartilhamento cancelado ou bloqueado'); return }
+                localStream.getVideoTracks()[0].addEventListener('ended', stopShare);
+                addTile('me', localStream, true);
+                Object.keys(conns).forEach(callPeer);
+                $('shareBtn').style.display = 'none'; $('stopBtn').style.display = '';
+                try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(l => wl = l).catch(() => { }) } catch (_) { }
+                if ($('audioChk').checked && !localStream.getAudioTracks().length) toast('Transmitindo SEM áudio. No Chrome/Edge, marque "Compartilhar áudio" na janela de seleção (Tela inteira ou Guia). O Firefox não envia áudio de tela.', 7000);
+                else toast('Você está transmitindo sua tela');
+            }
+            function stopShare() {
+                if (!localStream) return;
+                localStream.getTracks().forEach(t => t.stop()); localStream = null;
+                Object.values(outCalls).forEach(c => c.close());
+                for (const k in outCalls) delete outCalls[k];
+                removeTile('me');
+                try { if (wl) { wl.release(); wl = null } } catch (_) { }
+                $('shareBtn').style.display = ''; $('stopBtn').style.display = 'none';
+            }
+            function addTile(id, stream, mine) {
+                removeTile(id, true);
+                const el = document.createElement('div'); el.className = 'tile';
+                const v = document.createElement('video'); v.srcObject = stream; v.autoplay = true; v.playsInline = true; v.muted = mine || deaf;
+                const cap = document.createElement('div'); cap.className = 'cap';
+                const dot = document.createElement('i'); const tx = document.createElement('span'); tx.textContent = nameOf(id);
+                cap.append(dot, tx);
+                const fs = document.createElement('button'); fs.className = 'fs'; fs.title = 'Tela cheia';
+                fs.innerHTML = '<svg class="i"><use href="#i-expand"/></svg>';
+                fs.onclick = e => { e.stopPropagation(); v.requestFullscreen && v.requestFullscreen() };
+                const mu = document.createElement('button'); mu.className = 'mu'; mu.hidden = mine;
+                const sync = () => { mu.textContent = v.muted ? 'Som desligado' : 'Som ligado'; mu.classList.toggle('off', v.muted) };
+                mu.onclick = e => { e.stopPropagation(); v.muted = !v.muted; sync(); if (!v.muted) v.play().catch(() => { }) };
+                sync();
+                if (!mine) {
+                    const volEl = document.createElement('input');
+                    volEl.type = 'range'; volEl.className = 'vol'; volEl.min = 0; volEl.max = 1; volEl.step = 0.05;
+                    volEl.setAttribute('aria-label', 'Volume de ' + nameOf(id));
+                    let sv = 1; try { sv = parseFloat(localStorage.getItem('kr-vol-' + id)); if (isNaN(sv)) sv = 1 } catch (_) { }
+                    volEl.value = sv; v.volume = sv;
+                    volEl.addEventListener('click', e => e.stopPropagation());
+                    volEl.addEventListener('input', () => {
+                        v.volume = parseFloat(volEl.value);
+                        if (v.muted && v.volume > 0) { v.muted = false; sync(); v.play().catch(() => { }) }
+                        try { localStorage.setItem('kr-vol-' + id, volEl.value) } catch (_) { }
+                    });
+                    el.appendChild(volEl);
+                }
+                const pip = document.createElement('button'); pip.className = 'pip'; pip.title = 'Janela flutuante';
+                pip.innerHTML = '<svg class="i"><use href="#i-pip"/></svg>';
+                const pipOK = !!(document.pictureInPictureEnabled && v.requestPictureInPicture) || !!(v.webkitSupportsPresentationMode && v.webkitSupportsPresentationMode('picture-in-picture'));
+                pip.hidden = mine || !pipOK;
+                pip.onclick = async e => {
+                    e.stopPropagation(); try {
+                        if (document.pictureInPictureElement === v) { await document.exitPictureInPicture(); return }
+                        if (v.requestPictureInPicture) await v.requestPictureInPicture();
+                        else v.webkitSetPresentationMode(v.webkitPresentationMode === 'picture-in-picture' ? 'inline' : 'picture-in-picture');
+                    } catch (_) { toast('Não foi possível abrir a janela flutuante') }
+                };
+                let qb = null;
+                if (!mine) { qb = document.createElement('div'); qb.className = 'qb'; qb.innerHTML = '<i></i><span>medindo…</span>'; const st = qstat[id]; if (st) { qb.querySelector('span').textContent = st.txt; qb.dataset.lvl = st.lvl } }
+                el.append(v, cap, mu, fs, pip); if (qb) el.append(qb);
+                if (!mine) v.play().catch(() => { v.muted = true; sync(); v.play().catch(() => { }); toast('Clique em "Som desligado" na tela para ouvir') });
+                if (!mine) stream.getVideoTracks().forEach(t => t.addEventListener('ended', () => removeTile(id)));
+                el.onclick = () => { if (focusId !== id) { focusId = id; layout() } tiles[id].video.play().catch(() => { }) };
+                tiles[id] = { el, video: v, cap: tx, sync, qb };
+                focusId = id; layout(); status();
+                if (!mine) toast(nameOf(id) + ' começou a transmitir');
+            }
+            function removeTile(id, silent) {
+                const t = tiles[id]; if (!t) return;
+                t.el.remove(); delete tiles[id];
+                if (focusId === id) focusId = Object.keys(tiles)[0] || null;
+                if (!silent) { layout(); status() }
+            }
+            function layout() {
+                const spot = $('spot'), strip = $('strip'), ids = Object.keys(tiles);
+                $('empty').style.display = ids.length ? 'none' : '';
+                if (!tiles[focusId]) focusId = ids[0] || null;
+                const grid = viewMode === 'grid' && ids.length > 0;
+                spot.classList.toggle('grid', grid);
+                ids.forEach(id => {
+                    const t = tiles[id]; const inPip = document.pictureInPictureElement === t.video;
+                    if (!inPip || !t.el.parentNode) (grid || id === focusId ? spot : strip).appendChild(t.el);
+                    if (grid || id === focusId || inPip) t.video.play().catch(() => { }); else t.video.pause();
+                });
+            }
+            function openModal(id) { $(id).hidden = false; const i = $(id).querySelector('input'); if (i) i.focus() }
+            function closeModals() { document.querySelectorAll('.modal').forEach(m => m.hidden = true) }
+            document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeModals);
+            document.querySelectorAll('.modal').forEach(m => m.addEventListener('mousedown', e => { if (e.target === m) closeModals() }));
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals() });
+            $('addBtn').onclick = () => openModal('joinModal');
+            $('setBtn').onclick = () => openModal('setModal');
+            $('nick').addEventListener('input', e => {
+                myName = e.target.value.trim();
+                try { localStorage.setItem('kr-nick', myName) } catch (_) { }
+                Object.values(conns).forEach(hello); renderPeople();
+            });
+            $('nick').addEventListener('keydown', e => { if (e.key === 'Enter') closeModals() });
+            $('shareBtn').onclick = startShare;
+            $('stopBtn').onclick = stopShare;
+            $('connectBtn').onclick = () => { connectTo($('friendId').value); $('friendId').value = ''; closeModals() };
+            $('friendId').addEventListener('keydown', e => { if (e.key === 'Enter') $('connectBtn').click() });
+            $('copyBtn').onclick = () => navigator.clipboard.writeText(myCode).then(() => toast('Código copiado'));
+            $('linkBtn').onclick = () => navigator.clipboard.writeText(location.href.split('#')[0] + '#' + myCode).then(() => toast('Convite copiado'));
+            $('deafBtn').onclick = () => {
+                deaf = !deaf; $('deafBtn').classList.toggle('off', deaf); try { localStorage.setItem('kr-deaf', deaf ? '1' : '0') } catch (_) { }
+                Object.entries(tiles).forEach(([id, t]) => { if (id !== 'me') { t.video.muted = deaf; t.sync(); if (!deaf) t.video.play().catch(() => { }) } });
+                toast(deaf ? 'Áudio das telas silenciado' : 'Áudio das telas ativado');
+            };
+            $('viewBtn').onclick = () => { viewMode = viewMode === 'grid' ? 'focus' : 'grid'; $('viewBtn').classList.toggle('active', viewMode === 'grid'); layout() };
+            $('membBtn').onclick = () => { const m = $('members'); m.hidden = !m.hidden; $('membBtn').classList.toggle('active', !m.hidden) };
+            $('leaveBtn').onclick = () => { stopShare(); Object.values(conns).forEach(c => c.close()); try { peer.destroy() } catch (_) { } location.href = location.pathname };
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) {
+                    if (peer.disconnected && !peer.destroyed) { try { peer.reconnect() } catch (_) { } }
+                    layout();
+                    if (localStream && navigator.wakeLock) { try { navigator.wakeLock.request('screen').then(l => wl = l).catch(() => { }) } catch (_) { } }
+                }
+            });
+            /* reconexão automática (por até 5 min) */
+            setInterval(() => {
+                if (!peer.open) return;
+                const now = Date.now();
+                for (const id in retry) {
+                    if (now - retry[id].t > 300000) { delete retry[id]; continue }
+                    if (!conns[id] && !pending.has(id)) connectTo(id);
+                }
+            }, 5000);
+            /* qualidade da conexão */
+            async function readStats(pc, dir) {
+                const rep = await pc.getStats();
+                let bytes = 0, fps = null, lost = 0, pkts = 0, rtt = null;
+                rep.forEach(r => {
+                    if (r.type === 'inbound-rtp' && dir === 'in') { bytes += r.bytesReceived || 0; if (r.kind === 'video') { fps = r.framesPerSecond || fps; lost += r.packetsLost || 0; pkts += r.packetsReceived || 0 } }
+                    if (r.type === 'outbound-rtp' && dir === 'out') { bytes += r.bytesSent || 0; if (r.kind === 'video') fps = r.framesPerSecond || fps }
+                    if (r.type === 'candidate-pair' && r.state === 'succeeded' && r.nominated && r.currentRoundTripTime != null) rtt = r.currentRoundTripTime * 1000;
+                    if (r.type === 'remote-inbound-rtp' && dir === 'out' && r.kind === 'video' && rtt == null && r.roundTripTime != null) rtt = r.roundTripTime * 1000;
+                });
+                return { bytes, fps, rtt, lost, pkts };
+            }
+            function setQ(id, dir, o) {
+                const parts = [];
+                if (o.rtt != null) parts.push(Math.round(o.rtt) + ' ms');
+                parts.push(o.mbps.toFixed(1) + ' Mbps');
+                if (o.fps) parts.push(Math.round(o.fps) + ' fps');
+                if (o.loss > 1) parts.push(o.loss.toFixed(0) + '% perda');
+                const txt = (dir === 'in' ? '↓ ' : '↑ ') + parts.join(' · ');
+                const lvl = (o.rtt > 250 || o.loss > 5) ? 'bad' : (o.rtt > 120 || o.loss > 2) ? 'mid' : 'ok';
+                qstat[id] = { txt, lvl };
+                document.querySelectorAll('[data-q="' + id + '"]').forEach(e => { e.textContent = txt; e.dataset.lvl = lvl });
+                const t = tiles[id]; if (t && t.qb) { t.qb.querySelector('span').textContent = txt; t.qb.dataset.lvl = lvl }
+            }
+            setInterval(async () => {
+                if (!statsOn) return;
+                const now = performance.now(), jobs = [];
+                for (const id in inCalls) { const c = inCalls[id]; if (c && c.peerConnection) jobs.push(['in', id, c.peerConnection]) }
+                for (const id in outCalls) { const c = outCalls[id]; if (c && c.peerConnection) jobs.push(['out', id, c.peerConnection]) }
+                for (const [dir, id, pc] of jobs) {
+                    try {
+                        const s = await readStats(pc, dir);
+                        const k = dir + id, p = last[k]; last[k] = { b: s.bytes, t: now, l: s.lost, pk: s.pkts };
+                        if (!p) continue;
+                        const dt = (now - p.t) / 1000; if (dt <= 0) continue;
+                        const mbps = Math.max(0, (s.bytes - p.b) * 8 / dt / 1e6);
+                        let loss = 0; if (dir === 'in') { const dl = s.lost - p.l, dp = s.pkts - p.pk; loss = dl + dp > 0 ? dl / (dl + dp) * 100 : 0 }
+                        setQ(id, dir, { rtt: s.rtt, mbps, fps: s.fps, loss });
+                    } catch (_) { }
+                }
+            }, 2000);
+            /* tema */
+            function applyTheme(t) { document.documentElement.dataset.theme = t; $('theme').value = t; try { localStorage.setItem('kr-theme', t) } catch (_) { } }
+            $('theme').value = document.documentElement.dataset.theme || 'dark';
+            $('theme').addEventListener('change', e => applyTheme(e.target.value));
+            $('themeBtn').onclick = () => applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+            /* código da sala */
+            $('roomName').value = myCode;
+            $('roomName').addEventListener('change', () => {
+                const el = $('roomName');
+                const v = el.value.toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/^-+|-+$/g, '');
+                if (!v || v === myCode) { el.value = myCode; return }
+                if (v.length < 3) { toast('Use de 3 a 20 letras, números ou hífen'); el.value = myCode; return }
+                try { localStorage.setItem('kr-code', v); sessionStorage.removeItem('kr-tmp'); sessionStorage.removeItem('kr-retry') } catch (_) { }
+                toast('Código salvo. Reconectando…');
+                stopShare(); Object.values(conns).forEach(c => c.close()); try { peer.destroy() } catch (_) { }
+                setTimeout(() => { location.href = location.pathname }, 700);
+            });
+            renderPeople();
+        }
+    </script>
+</body>
+
+</html>
